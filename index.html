@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Budget Spreadsheet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Monthly Budget Spreadsheet</h1>
+        
+        <div class="header-controls">
+            <div class="month-selector">
+                <label for="month">Month: </label>
+                <input type="month" id="month">
+                <span class="save-indicator" id="saveIndicator" style="display: none;">✓ Auto-saved</span>
+            </div>
+            <div class="import-controls">
+                <select id="importMonth">
+                    <option value="">Select month to import from</option>
+                </select>
+                <button class="import-btn" data-action="import" data-type="plannedIncome">Import Income</button>
+                <button class="import-btn" data-action="import" data-type="plannedBills">Import Bills</button>
+                <button class="import-btn" data-action="import" data-type="fixed">Import Fixed</button>
+                <button class="import-btn" data-action="import" data-type="semFixed">Import Semi-Fixed</button>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-link active" data-tab="Plan">🗓️ Plan</button>
+            <button class="tab-link" data-tab="Expenses">💸 Expenses</button>
+            <button class="tab-link" data-tab="Extract">📊 Budget Extract</button>
+        </div>
+
+        <div id="Plan" class="tab-content" style="display: block;">
+            <div class="section">
+                <h2 class="section-title">💰 Planned Income</h2>
+                <table>
+                    <thead>
+                        <tr><th>Source</th><th style="width: 150px;">Amount</th><th style="width: 120px;">Received <input type="checkbox" class="action-toggle-all" data-target="plannedIncomeBody"></th><th style="width: 100px;">Action</th></tr>
+                    </thead>
+                    <tbody id="plannedIncomeBody"></tbody>
+                    <tfoot>
+                        <tr><td colspan="4"><button data-action="add-planned-income">+ Add Planned Income</button></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="section">
+                 <div class="subsection-tabs">
+                    <button class="sub-tab-link active" data-tab="RegularBills">🧾 Incoming Bills</button>
+                    <button class="sub-tab-link" data-tab="CreditCards">💳 Credit Cards</button>
+                </div>
+
+                <div id="RegularBills" class="sub-tab-content" style="display: block;">
+                    <h2 class="section-title">🧾 Incoming Bills</h2>
+                    <table>
+                        <thead>
+                            <tr><th>Bill</th><th style="width: 130px;">Amount</th><th style="width: 150px;">Due Date</th><th style="width: 180px;">Category</th><th style="width: 100px;">Paid <input type="checkbox" class="action-toggle-all" data-target="plannedBillsBody"></th><th style="width: 100px;">Action</th></tr>
+                        </thead>
+                        <tbody id="plannedBillsBody"></tbody>
+                        <tfoot>
+                            <tr><td colspan="6"><button data-action="add-planned-bill">+ Add Bill</button></td></tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <div id="CreditCards" class="sub-tab-content" style="display: none;">
+                    <h2 class="section-title">💳 Credit Card Purchases</h2>
+                    <div id="creditCardContainer"></div>
+                    <button data-action="add-card">+ Add Credit Card Account</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="Expenses" class="tab-content">
+             <div class="section">
+                <h2 class="section-title">💰 Received Income</h2>
+                <table id="incomeTable">
+                    <thead>
+                        <tr><th>Source</th><th style="width: 150px;">Amount</th><th style="width: 100px;">Action</th></tr>
+                    </thead>
+                    <tbody id="incomeBody"></tbody>
+                    <tfoot>
+                        <tr class="total-row"><td>TOTAL RECEIVED</td><td id="totalIncome">$0.00</td><td></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">🔒 Fixed Expenses</h2>
+                <table>
+                    <thead>
+                        <tr><th>Expense</th><th style="width: 150px;">Amount</th><th style="width: 100px;">Action</th></tr>
+                    </thead>
+                    <tbody id="fixedBody"></tbody>
+                    <tfoot>
+                         <tr><td colspan="3"><button data-action="add-row" data-target="fixedBody" data-class="fixed-amount">+ Add Fixed Expense</button></td></tr>
+                        <tr class="total-row"><td>TOTAL FIXED</td><td id="totalFixed">$0.00</td><td></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">📊 Semi-Fixed Expenses</h2>
+                <table>
+                    <thead>
+                        <tr><th>Expense</th><th style="width: 150px;">Amount</th><th style="width: 100px;">Action</th></tr>
+                    </thead>
+                    <tbody id="semiFixedBody"></tbody>
+                    <tfoot>
+                        <tr><td colspan="3"><button data-action="add-row" data-target="semiFixedBody" data-class="semifixed-amount">+ Add Semi-Fixed Expense</button></td></tr>
+                        <tr class="total-row"><td>TOTAL SEMI-FIXED</td><td id="totalSemiFixed">$0.00</td><td></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">➕ Extra Expenses</h2>
+                <table>
+                    <thead>
+                        <tr><th>Expense</th><th style="width: 150px;">Amount</th><th style="width: 100px;">Action</th></tr>
+                    </thead>
+                    <tbody id="extraBody"></tbody>
+                    <tfoot>
+                        <tr><td colspan="3"><button data-action="add-row" data-target="extraBody" data-class="extra-amount">+ Add Extra Expense</button></td></tr>
+                        <tr class="total-row"><td>TOTAL EXTRA</td><td id="totalExtra">$0.00</td><td></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+             <div class="section">
+                <h2 class="section-title">📅 Long-Lasting Expenses (Loans)</h2>
+                <table>
+                    <thead>
+                        <tr><th>Loan Name</th><th style="width: 130px;">Amount Left</th><th style="width: 130px;">Monthly Payment</th><th style="width: 110px;">Months Left</th><th style="width: 150px;">Increase Amount</th><th style="width: 100px;">Action</th></tr>
+                    </thead>
+                    <tbody id="loansBody"></tbody>
+                    <tfoot>
+                        <tr><td colspan="6"><button data-action="add-loan">+ Add Loan</button></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        
+        <div id="Extract" class="tab-content">
+            <div class="extract-section">
+                <h2 class="section-title">📈 Budget Extract</h2>
+                <div class="extract-grid" id="extractGrid"></div>
+            </div>
+    
+            <div class="section">
+                <h2 class="section-title">💳 Total Expenses</h2>
+                <table>
+                    <tbody>
+                        <tr class="total-row"><td>TOTAL EXPENSES</td><td id="totalExpenses">$0.00</td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+    
+            <div class="balance-section">
+                <h2>Final Balance</h2>
+                <div class="balance-amount" id="finalBalance">$0.00</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- UI Feedback Components -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+    <div id="errorToast" class="toast-notification"></div>
+    
+    <script type="module" src="main.js"></script>
+</body>
+</html>
